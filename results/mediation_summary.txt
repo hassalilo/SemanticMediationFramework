@@ -1,0 +1,45 @@
+Loaded 7 domain ontologies, 60 classes, 27 ground-truth correspondences.
+
+== DIRECT ==
+  tuned threshold: 0.45
+  micro P=0.400 R=0.074 F1=0.125 (TP=2/27 gold, FP=3)
+  overhead vs direct: 100% (median of 5 series, range 100-100%)
+  maintained alignment axioms (max, 1:1): 174 | candidate pairs scored: 1542
+    Scenario 1: Home->Industry: 0/1 proposed correct, 6 gold
+    Scenario 2: Agri->City: 0/1 proposed correct, 4 gold
+    Scenario 3: Health->HomeCare: 2/2 proposed correct, 6 gold
+    Scenario 4: Mfg->SupplyChain: 0/0 proposed correct, 5 gold
+    Scenario 5: Auto->City: 0/1 proposed correct, 6 gold
+== BRIDGE ==
+  tuned threshold: 0.05
+  micro P=0.656 R=0.778 F1=0.712 (TP=21/27 gold, FP=11)
+  overhead vs direct: 289% (median of 5 series, range 255-313%)
+  maintained alignment axioms (max, 1:1): 60 | candidate pairs scored: 243
+    Scenario 1: Home->Industry: 4/6 proposed correct, 6 gold
+    Scenario 2: Agri->City: 4/7 proposed correct, 4 gold
+    Scenario 3: Health->HomeCare: 5/6 proposed correct, 6 gold
+    Scenario 4: Mfg->SupplyChain: 3/5 proposed correct, 5 gold
+    Scenario 5: Auto->City: 5/8 proposed correct, 6 gold
+== VECTOR ==
+  tuned threshold: 0.05
+  micro P=0.645 R=0.741 F1=0.690 (TP=20/27 gold, FP=11)
+  overhead vs direct: 4% (median of 5 series, range 3-4%)
+  maintained alignment axioms (max, 1:1): 174 | candidate pairs scored: 1542
+    Scenario 1: Home->Industry: 4/7 proposed correct, 6 gold
+    Scenario 2: Agri->City: 3/5 proposed correct, 4 gold
+    Scenario 3: Health->HomeCare: 6/7 proposed correct, 6 gold
+    Scenario 4: Mfg->SupplyChain: 3/5 proposed correct, 5 gold
+    Scenario 5: Auto->City: 4/7 proposed correct, 6 gold
+== ANNOTATION ==
+  tuned threshold: 0.05
+  micro P=0.727 R=0.889 F1=0.800 (TP=24/27 gold, FP=9)
+  overhead vs direct: 2461% (median of 5 series, range 2317-2662%)
+  maintained alignment axioms (max, 1:1): 174 | candidate pairs scored: 1542
+    Scenario 1: Home->Industry: 5/7 proposed correct, 6 gold
+    Scenario 2: Agri->City: 4/6 proposed correct, 4 gold
+    Scenario 3: Health->HomeCare: 6/7 proposed correct, 6 gold
+    Scenario 4: Mfg->SupplyChain: 4/6 proposed correct, 5 gold
+    Scenario 5: Auto->City: 5/7 proposed correct, 6 gold
+
+Results written to results/mediation_results.csv
+Raw overhead series written to results/overhead_runs.csv

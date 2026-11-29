@@ -1,0 +1,5 @@
+approach,threshold,precision,recall,f1,overhead_pct_vs_direct,maintained_axioms_federation,candidate_pairs_scored
+direct,0.45,0.4,0.0741,0.125,100.0,174,1542
+bridge,0.05,0.6562,0.7778,0.7119,289.2,60,243
+vector,0.05,0.6452,0.7407,0.6897,3.8,174,1542
+annotation,0.05,0.7273,0.8889,0.8,2461.2,174,1542

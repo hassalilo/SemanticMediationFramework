@@ -1,0 +1,53 @@
+# Reproduction des resultats du papier
+
+# 1. Installation des dependances
+pip install -r requirements.txt
+
+# 2. Verification des assets ontologiques (SOSA + 7 domaines + ground truth)
+python ontologies/check_ontologies.py
+
+# 3. Evaluation comparative des 4 approches de mediation
+python run_experiments.py
+# -> results/mediation_results.csv (+ results/overhead_runs.csv, results/mediation_summary.txt)
+# P/R/F1 sont deterministes. Exemple d'execution de reference :
+#   Direct     P=0.400 R=0.074 F1=0.125 | overhead 100%   | 174 axiomes maintenus (1542 candidats)
+#   Pont SOSA  P=0.656 R=0.778 F1=0.712 | overhead 289%   | 60 axiomes maintenus (243 candidats)
+#   TF-IDF     P=0.645 R=0.741 F1=0.690 | overhead 3.8%   | 174 axiomes maintenus (1542 candidats)
+#   Annotation P=0.727 R=0.889 F1=0.800 | overhead 2461%  | 174 axiomes maintenus (1542 candidats)
+# L'overhead est la mediane de 5 series de 20 repetitions : il depend de la
+# machine et varie d'environ +/-15% entre deux executions. Seule l'ordre des
+# couts (TF-IDF << direct < pont << annotation) est reproductible.
+
+# 4. Analyse de sensibilite au seuil (Figure 2 du papier)
+python sensitivity_analysis.py
+# -> results/sensitivity.csv + results/fig1_sensitivity.png
+
+# 5. Analyse d'erreurs : cause de chaque correspondance manquante (Table 4)
+python error_analysis.py
+# -> results/error_analysis.csv
+# Tally attendu (reproduit les TP de l'etape 3) :
+#   direct 2 | bridge 21 | vector 20 | annotation 24 paires recuperees
+#   union bridge+vector+annotation : 39 acceptees, 24 correctes
+#   -> rappel 0.889, precision 0.615
+
+# 6. Figure 3 : compromis precision/cout, lue dans mediation_results.csv
+python tradeoff_figure.py
+# -> results/fig2_tradeoff.png
+
+# 7. Analyse d'ablation : facteurs 2x2 et token SOSA du TF-IDF
+python ablation_analysis.py
+# -> results/ablation.csv
+
+# 8. Bootstrap apparie sur les 27 references (10 000 tirages, graine fixe)
+#    et tests McNemar exacts ; lit results/error_analysis.csv
+python bootstrap_analysis.py
+# -> results/bootstrap_ci.csv
+
+# 9. Figure 1 : le framework comme systeme (entree -> mediation -> sortie)
+#    face a la federation pairwise
+python architecture_figure.py
+# -> results/fig3_architecture.png
+# Les F1 et overhead affiches sur les 4 mecanismes viennent de
+# mediation_results.csv ; les surfaces de maintenabilite (174 / 60 axiomes
+# maintenus, 1542 / 243 paires candidates) sont recalculees
+# a partir des .ttl par maintainability_axioms().

@@ -1,0 +1,52 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix scc: <http://example.org/ontology/supply-chain#> .
+
+<http://example.org/ontology/supply-chain> a owl:Ontology ;
+    dcterms:title "Supply Chain IoT Ontology" ;
+    dcterms:description "Domain vocabulary for logistics tracking: warehouses, shipments, stock levels. Built on W3C SOSA." ;
+    owl:imports <http://www.w3.org/ns/sosa/> ;
+    owl:versionInfo "1.0" .
+
+scc:LogisticsGateway a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Logistics Gateway"@en , "Passerelle logistique"@fr ;
+    skos:definition "Edge platform aggregating tracking data at a warehouse or hub." .
+
+scc:StockReader a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Stock Reader"@en , "Lecteur de stock"@fr ;
+    skos:definition "RFID or vision device counting items at a storage location." .
+
+scc:SortationActuator a owl:Class ;
+    rdfs:subClassOf sosa:Actuator ;
+    rdfs:label "Sortation Actuator"@en , "Actionneur de tri"@fr ;
+    skos:definition "Robotic diverter routing parcels along a sortation line." .
+
+scc:InventoryLevel a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Inventory Level"@en , "Niveau de stock"@fr ;
+    skos:definition "Property representing quantity of a SKU available at a location." .
+
+scc:ShipmentLocation a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Shipment Location"@en , "Localisation d'expédition"@fr ;
+    skos:definition "Property representing the geographic position of an in-transit shipment." .
+
+scc:ConsignmentUnit a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest ;
+    rdfs:label "Consignment Unit"@en , "Unité d'expédition"@fr ;
+    skos:definition "The tracked consignment whose location and stock state are observed." .
+
+scc:StockCountEvent a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Stock Count Event"@en , "Inventaire relevé"@fr ;
+    skos:definition "Observation of InventoryLevel performed by a StockReader." .
+
+scc:TrackingCadence a owl:Class ;
+    rdfs:subClassOf sosa:Procedure ;
+    rdfs:label "Tracking Cadence"@en , "Fréquence de suivi"@fr ;
+    skos:definition "Logistics procedure defining how often shipments and stock are scanned." .

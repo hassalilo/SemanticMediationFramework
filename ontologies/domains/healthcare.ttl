@@ -1,0 +1,52 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix hc: <http://example.org/ontology/healthcare#> .
+
+<http://example.org/ontology/healthcare> a owl:Ontology ;
+    dcterms:title "Healthcare IoT Ontology" ;
+    dcterms:description "Domain vocabulary for hospital and home-care medical device monitoring. Built on W3C SOSA." ;
+    owl:imports <http://www.w3.org/ns/sosa/> ;
+    owl:versionInfo "1.0" .
+
+hc:MedicalDevice a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Medical Device"@en , "Dispositif médical"@fr ;
+    skos:definition "Regulated device used in a clinical or home-care setting." .
+
+hc:PatientMonitor a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Patient Monitor"@en , "Moniteur patient"@fr ;
+    skos:definition "Bedside or wearable device sensing patient vital signs." .
+
+hc:InsulinPump a owl:Class ;
+    rdfs:subClassOf sosa:Actuator ;
+    rdfs:label "Insulin Pump"@en , "Pompe à insuline"@fr ;
+    skos:definition "Actuator delivering controlled medication doses to a patient." .
+
+hc:VitalSignProperty a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Vital Sign Property"@en , "Constante vitale"@fr ;
+    skos:definition "Property grouping physiological measures such as heart rate and body temperature." .
+
+hc:BodyTemperature a owl:Class ;
+    rdfs:subClassOf hc:VitalSignProperty ;
+    rdfs:label "Body Temperature"@en , "Température corporelle"@fr ;
+    skos:definition "Property representing the measured temperature of a patient." .
+
+hc:PatientRecord a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest ;
+    rdfs:label "Patient Record"@en , "Dossier patient"@fr ;
+    skos:definition "The care subject whose vital signs are observed." .
+
+hc:VitalReading a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Vital Reading"@en , "Relevé de constantes"@fr ;
+    skos:definition "Observation of a VitalSignProperty made by a PatientMonitor." .
+
+hc:ClinicalMeasurementProtocol a owl:Class ;
+    rdfs:subClassOf sosa:Procedure ;
+    rdfs:label "Clinical Measurement Protocol"@en , "Protocole de mesure clinique"@fr ;
+    skos:definition "Care protocol defining which vitals are measured and how often." .

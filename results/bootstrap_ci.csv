@@ -1,0 +1,11 @@
+quantity,estimate,ci95_low,ci95_high
+recall_direct,0.0741,0.0,0.1852
+recall_bridge,0.7778,0.6296,0.9259
+recall_vector,0.7407,0.5556,0.8889
+recall_annotation,0.8889,0.7407,1.0
+recall_diff_direct-bridge,-0.7037,-0.8519,-0.5185
+recall_diff_direct-vector,-0.6667,-0.8148,-0.4815
+recall_diff_direct-annotation,-0.8148,-0.963,-0.6667
+recall_diff_bridge-vector,0.037,-0.1111,0.1852
+recall_diff_bridge-annotation,-0.1111,-0.2222,0.0
+recall_diff_vector-annotation,-0.1481,-0.2963,-0.037

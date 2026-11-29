@@ -1,0 +1,5 @@
+approach,series_1_pct,series_2_pct,series_3_pct,series_4_pct,series_5_pct,median_pct,min_pct,max_pct
+direct,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+bridge,255.5,296.6,289.2,312.9,274.2,289.2,255.5,312.9
+vector,3.8,4.3,3.9,3.5,3.8,3.8,3.5,4.3
+annotation,2317.2,2661.5,2461.2,2608.5,2422.0,2461.2,2317.2,2661.5

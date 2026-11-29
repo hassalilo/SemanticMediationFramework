@@ -1,0 +1,57 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix auto: <http://example.org/ontology/automotive#> .
+
+<http://example.org/ontology/automotive> a owl:Ontology ;
+    dcterms:title "Automotive IoT Ontology" ;
+    dcterms:description "Domain vocabulary for connected vehicles and telematics shared with traffic infrastructure. Built on W3C SOSA." ;
+    owl:imports <http://www.w3.org/ns/sosa/> ;
+    owl:versionInfo "1.0" .
+
+auto:ConnectedVehicle a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Connected Vehicle"@en , "Véhicule connecté"@fr ;
+    skos:definition "Vehicle equipped with telematics hardware sharing data with infrastructure." .
+
+auto:TelematicsUnit a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Telematics Unit"@en , "Unité de télémétrie"@fr ;
+    skos:definition "On-board unit sensing speed, position and battery state of the vehicle." .
+
+auto:BatteryProbe a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Battery Probe"@en , "Sonde de batterie"@fr ;
+    skos:definition "Sensor monitoring traction battery voltage, current and state of charge." .
+
+auto:RoadsideBrake a owl:Class ;
+    rdfs:subClassOf sosa:Actuator ;
+    rdfs:label "Roadside Actuation Endpoint"@en , "Point d'actionnement routier"@fr ;
+    skos:definition "Infrastructure endpoint that can command vehicle advisory systems (e.g., speed signs)." .
+
+auto:RoadSpeedProperty a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Road Speed Property"@en , "Vitesse routière"@fr ;
+    skos:definition "Property representing instantaneous speed of a vehicle along a road segment." .
+
+auto:StateOfCharge a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "State of Charge"@en , "État de charge"@fr ;
+    skos:definition "Property representing the remaining usable energy fraction of a battery." .
+
+auto:RoadSegment a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest ;
+    rdfs:label "Road Segment"@en , "Segment de route"@fr ;
+    skos:definition "Stretch of roadway whose traffic state is inferred from vehicle telemetry." .
+
+auto:TelemetrySample a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Telemetry Sample"@en , "Échantillon de télémétrie"@fr ;
+    skos:definition "Observation of RoadSpeedProperty or position made by a TelematicsUnit." .
+
+auto:InfotainmentSamplingPolicy a owl:Class ;
+    rdfs:subClassOf sosa:Procedure ;
+    rdfs:label "Telemetry Sampling Policy"@en , "Politique d'échantillonnage"@fr ;
+    skos:definition "OEM policy governing which vehicle signals are published to infrastructure." .

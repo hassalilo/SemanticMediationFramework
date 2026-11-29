@@ -1,0 +1,7 @@
+configuration,threshold,tp,fp,gold,precision,recall,f1
+"bridge (labels+defs, gate on)",0.05,21,11,27,0.6562,0.7778,0.7119
+"labels+defs, gate off",0.05,14,12,27,0.5385,0.5185,0.5283
+"full surface, gate on",0.05,27,12,27,0.6923,1.0,0.8182
+"annotation (full surface, gate off)",0.05,24,9,27,0.7273,0.8889,0.8
+tfidf (document incl. anchor),0.05,20,11,27,0.6452,0.7407,0.6897
+tfidf (document excl. anchor),0.05,8,15,27,0.3478,0.2963,0.32

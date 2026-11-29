@@ -1,0 +1,57 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix agr: <http://example.org/ontology/agriculture#> .
+
+<http://example.org/ontology/agriculture> a owl:Ontology ;
+    dcterms:title "Agricultural IoT Ontology" ;
+    dcterms:description "Domain vocabulary for precision farming sensors, soil and weather monitoring. Built on W3C SOSA." ;
+    owl:imports <http://www.w3.org/ns/sosa/> ;
+    owl:versionInfo "1.0" .
+
+agr:OnFarmDevice a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "On-farm Device"@en , "Dispositif agricole"@fr ;
+    skos:definition "Hardware platform deployed in a field or greenhouse." .
+
+agr:SoilProbe a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Soil Probe"@en , "Sonde de sol"@fr ;
+    skos:definition "Instrument sensing soil moisture and temperature at root depth." .
+
+agr:WeatherNode a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Weather Node"@en , "Station météo"@fr ;
+    skos:definition "Station measuring ambient weather variables at a farm location." .
+
+agr:IrrigationValve a owl:Class ;
+    rdfs:subClassOf sosa:Actuator ;
+    rdfs:label "Irrigation Valve"@en , "Vanne d'irrigation"@fr ;
+    skos:definition "Actuator controlling water flow to a crop zone." .
+
+agr:SoilMoistureContent a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Soil Moisture Content"@en , "Humidité du sol"@fr ;
+    skos:definition "Property representing volumetric water content of the soil." .
+
+agr:AmbientAirTemperature a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "Ambient Air Temperature"@en , "Température ambiante de l'air"@fr ;
+    skos:definition "Property representing outdoor air temperature near crops." .
+
+agr:CropField a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest ;
+    rdfs:label "Crop Field"@en , "Parcelle cultivée"@fr ;
+    skos:definition "The agricultural parcel whose soil and micro-climate are observed." .
+
+agr:MoistureMeasurement a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Moisture Measurement"@en , "Mesure d'humidité"@fr ;
+    skos:definition "Observation of SoilMoistureContent performed by a SoilProbe." .
+
+agr:FieldSamplingRoutine a owl:Class ;
+    rdfs:subClassOf sosa:Procedure ;
+    rdfs:label "Field Sampling Routine"@en , "Protocole d'échantillonnage"@fr ;
+    skos:definition "Scheduled measurement routine governing probe reading frequency." .

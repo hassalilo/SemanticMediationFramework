@@ -1,0 +1,63 @@
+# Ground-truth class alignments for the five cross-domain scenarios.
+# Each skos:closeMatch triple states that two domain classes denote the same
+# mediation concept; these pairs are the reference used to score mapping accuracy.
+# Authoring criterion: a pair was admitted when the two classes play the same
+# functional role in their domains -- the same SOSA primitive governing the same
+# observed or actuated function (role-level closeMatch, not device identity).
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix smh: <http://example.org/ontology/smart-home#> .
+@prefix ind: <http://example.org/ontology/industrial#> .
+@prefix agr: <http://example.org/ontology/agriculture#> .
+@prefix city: <http://example.org/ontology/smart-city#> .
+@prefix hc: <http://example.org/ontology/healthcare#> .
+@prefix scc: <http://example.org/ontology/supply-chain#> .
+@prefix auto: <http://example.org/ontology/automotive#> .
+
+<https://example.org/alignment/scenario-1-home-industry> a dcterms:Agent ;
+    rdfs:label "Scenario 1: Smart Home to Industrial Energy Grid" .
+
+smh:EnergyMeter skos:closeMatch ind:PlantSensorUnit .
+smh:PowerDraw skos:closeMatch ind:EnergyLoadRate .
+smh:ConsumptionReading skos:closeMatch ind:LoadMeasurement .
+smh:Thermostat skos:closeMatch ind:ControlValve .
+smh:ElectricityGridProcedure skos:closeMatch ind:ConditionMonitoringProtocol .
+smh:HomeAppliance skos:closeMatch ind:ShopFloorAsset .
+
+<https://example.org/alignment/scenario-2-agri-city> a dcterms:Agent ;
+    rdfs:label "Scenario 2: Agricultural to Urban IoT" .
+
+agr:WeatherNode skos:closeMatch city:AirQualityMonitor .
+agr:AmbientAirTemperature skos:closeMatch city:PmConcentration .
+agr:FieldSamplingRoutine skos:closeMatch city:UrbanSensingSchedule .
+agr:OnFarmDevice skos:closeMatch city:UrbanNode .
+
+<https://example.org/alignment/scenario-3-health-homecare> a dcterms:Agent ;
+    rdfs:label "Scenario 3: Healthcare to Home Care" .
+
+hc:MedicalDevice skos:closeMatch smh:HomeAppliance .
+hc:PatientMonitor skos:closeMatch smh:EnergyMeter .
+hc:BodyTemperature skos:closeMatch smh:RoomTemperature .
+hc:VitalReading skos:closeMatch smh:ConsumptionReading .
+hc:ClinicalMeasurementProtocol skos:closeMatch smh:ElectricityGridProcedure .
+hc:InsulinPump skos:closeMatch smh:Thermostat .
+
+<https://example.org/alignment/scenario-4-manufacturing-supply> a dcterms:Agent ;
+    rdfs:label "Scenario 4: Manufacturing to Supply Chain" .
+
+ind:PlantSensorUnit skos:closeMatch scc:StockReader .
+ind:ShopFloorAsset skos:closeMatch scc:LogisticsGateway .
+ind:ControlValve skos:closeMatch scc:SortationActuator .
+ind:ConditionMonitoringProtocol skos:closeMatch scc:TrackingCadence .
+ind:LoadMeasurement skos:closeMatch scc:StockCountEvent .
+
+<https://example.org/alignment/scenario-5-auto-city> a dcterms:Agent ;
+    rdfs:label "Scenario 5: Automotive to Traffic Infrastructure" .
+
+auto:TelematicsUnit skos:closeMatch city:TrafficCamera .
+auto:RoadSpeedProperty skos:closeMatch city:VehicleDensity .
+auto:RoadSegment skos:closeMatch city:CityDistrict .
+auto:TelemetrySample skos:closeMatch city:TrafficFlowObservation .
+auto:InfotainmentSamplingPolicy skos:closeMatch city:UrbanSensingSchedule .
+auto:ConnectedVehicle skos:closeMatch city:UrbanNode .
