@@ -3,19 +3,13 @@
   "short_description": "Replication package for the ICAITC 2026 paper \"Semantic Mediation Framework for Interoperable IoT Data Fusion Across Heterogeneous Domains\". It contains the code, the seven domain ontologies (60 classes), the five cross-domain scenarios, the 27 expert-authored skos:closeMatch reference alignments, and the scripts that reproduce every reported result: precision/recall/F1, overhead, threshold sensitivity, paired bootstrap confidence intervals, exact McNemar tests, and the ablation study.",
   "creators": [
     {
-      "person": {
-        "name": "HASSAOUI, Ali"
-      }
+      "name": "HASSAOUI, Ali"
     },
     {
-      "person": {
-        "name": "ATMANI, Mouloud"
-      }
+      "name": "ATMANI, Mouloud"
     },
     {
-      "person": {
-        "name": "AMAD, Mourad"
-      }
+      "name": "AMAD, Mourad"
     }
   ],
   "description": "This release is the software replication package accompanying the poster \"Semantic Mediation Framework for Interoperable IoT Data Fusion Across Heterogeneous Domains\", accepted at the 2nd International Conference on Artificial Intelligence & Telecommunication (ICAITC 2026), University of Constantine 1, Algeria, 1-2 December 2026.\n\nThe framework evaluates four semantic-mediation mechanisms for heterogeneous IoT domains: direct mapping, bridge mediation over the W3C SOSA vocabulary, a training-free TF-IDF matcher, and full semantic annotation. The benchmark contains seven domain ontologies (60 classes), five cross-domain scenarios, and 27 expert-authored skos:closeMatch reference alignments.\n\nSee README.md for installation and for the exact commands that reproduce all analyses, figures, and statistical tests reported in the paper.",
@@ -33,5 +27,5 @@
   "upload_type": "software",
   "language": "eng",
   "access_right": "open",
-  "version": "v1.0.1"
+  "version": "v1.0.2"
 }
