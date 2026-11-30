@@ -8,9 +8,11 @@ The framework evaluates four semantic-mediation mechanisms for heterogeneous IoT
 
 ## Repository
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24699076.svg)](https://doi.org/10.5281/zenodo.24699076)
+
 Public source: <https://github.com/hassalilo/SemanticMediationFramework>
 
-A permanent Zenodo DOI is being prepared. When it is published, the DOI and archival release will be added here.
+Archival release with a permanent DOI: <https://doi.org/10.5281/zenodo.24699076> (Zenodo, release v1.0.2, MIT licence).
 
 ## Installation
 
